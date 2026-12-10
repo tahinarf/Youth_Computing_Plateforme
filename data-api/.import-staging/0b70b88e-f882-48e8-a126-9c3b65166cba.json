@@ -1,0 +1,22 @@
+{
+  "import_id": "0b70b88e-f882-48e8-a126-9c3b65166cba",
+  "entity": "activites",
+  "file_name": "modele_activites.csv",
+  "created_at": "2026-12-05T02:54:58.898695",
+  "columns": [
+    "titre",
+    "type_activite",
+    "description",
+    "date_debut",
+    "date_fin",
+    "heure_debut",
+    "heure_fin",
+    "lieu",
+    "mode",
+    "capacite",
+    "statut",
+    "id_utilisateur"
+  ],
+  "rows": [],
+  "committed_at": null
+}

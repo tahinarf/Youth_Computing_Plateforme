@@ -1,0 +1,84 @@
+.presences-page { display:flex; flex-direction:column; gap:22px; width:100%; color:#17233a; }
+.presences-header { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.presences-eyebrow { display:block; color:#64748b; font-size:10px; font-weight:800; letter-spacing:.12em; margin-bottom:7px; }
+.presences-header h1 { font-size:27px; letter-spacing:-.035em; margin:0; font-weight:800; color:#17233a; }
+.presences-header p { margin:7px 0 0; color:#718096; font-size:13px; }
+.presences-header-actions { display:flex; gap:9px; flex-wrap:wrap; }
+
+.presence-button { border:1px solid transparent; border-radius:9px; padding:10px 14px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; transition:.18s ease; }
+.presence-button:disabled { opacity:.55; cursor:not-allowed; }
+.presence-button.primary { background:#2855c5; color:#fff; box-shadow:0 4px 10px #2855c522; }
+.presence-button.primary:hover:not(:disabled) { background:#1e46a8; }
+.presence-button.secondary { background:#fff; border-color:#dfe6f0; color:#40516b; }
+.presence-button.secondary:hover:not(:disabled) { background:#f7f9fc; }
+
+/*entete et boutton ajout  presence exeption */
+.participants-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 10px; padding: 11px 15px; min-height: 42px; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: .18s ease; }
+.participants-button:disabled { opacity: .6; cursor: not-allowed; }
+.participants-button-primary { color: #fff; background: #244fbd; box-shadow: 0 5px 12px #244fbd1c; }
+.participants-button-primary:hover:not(:disabled) { background: #183f9f; transform: translateY(-1px); }
+.participants-button-secondary { color: #3b5274; background: #fff; border-color: #e2e8f1; }
+.participants-button-secondary:hover:not(:disabled) { background: #f7f9fd; border-color: #cbd6e7; }
+
+/*==================================*/
+
+.presence-alert { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-radius:9px; font-size:12px; line-height:1.5; }
+.presence-alert.error { color:#a33142; background:#fff0f2; border:1px solid #ffd6dc; }
+.presence-alert.success { color:#176c55; background:#ebfaf4; border:1px solid #c9f0e0; }
+.presence-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.presence-metric-card { background:#fff; border:1px solid #e8edf4; border-radius:12px; padding:17px; display:flex; align-items:center; gap:13px; box-shadow:0 3px 12px #16294a08; }
+.presence-metric-card span { color:#718096; display:block; font-size:11px; margin-bottom:5px; }
+.presence-metric-card strong { color:#17233a; font-size:23px; line-height:1.1; font-weight:800; }
+.presence-metric-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:11px; flex:0 0 auto; }
+.presence-metric-icon.total { color:#2855c5; background:#edf2ff; }
+.presence-metric-icon.present { color:#119b75; background:#eaf8f2; }
+.presence-metric-icon.absent { color:#d14e64; background:#fff0f2; }
+.presence-metric-icon.sessions { color:#8058d7; background:#f3efff; }
+.presence-form-card,.presence-table-card { background:#fff; border:1px solid #e7edf4; border-radius:13px; box-shadow:0 4px 15px #16294a08; overflow:hidden; }
+.presence-form-card { padding:20px; }
+.presence-form-heading,.presence-table-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.presence-form-heading { margin-bottom:18px; }
+.presence-form-heading h2,.presence-table-heading h2 { margin:0; color:#1d2a42; font-size:16px; font-weight:800; }
+.presence-table-heading { padding:20px 20px 16px; }
+.presence-table-heading p { color:#8995a7; font-size:11px; margin:6px 0 0; }
+.presence-count { background:#f1f5fb; color:#52647e; padding:6px 10px; border-radius:20px; font-size:10px; font-weight:700; white-space:nowrap; }
+.presence-icon-button { width:32px; height:32px; border:1px solid #e4eaf2; border-radius:8px; background:#fff; color:#6b7b91; display:grid; place-items:center; cursor:pointer; }
+.presence-icon-button:hover { background:#f5f7fb; }
+.presence-icon-button.edit { color:#2855c5; background:#f1f5ff; border-color:#e2eaff; }
+.presence-icon-button.delete { color:#c64a5b; background:#fff3f4; border-color:#ffe3e6; }
+.presence-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.presence-form label { color:#42516a; display:flex; flex-direction:column; gap:7px; font-size:11px; font-weight:700; }
+.presence-form label > span { display:inline; color:#d14e64; }
+.presence-form input,.presence-form select,.presence-form textarea,.presence-filters select { width:100%; border:1px solid #dfe6ef; background:#fff; color:#27364d; border-radius:8px; padding:10px 11px; font-family:inherit; font-size:12px; outline:none; }
+.presence-form input:focus,.presence-form select:focus,.presence-form textarea:focus,.presence-filters select:focus { border-color:#7895e2; box-shadow:0 0 0 3px #2855c512; }
+.presence-form textarea { resize:vertical; min-height:74px; }
+.presence-observation-field { grid-column:1 / -1; }
+.presence-form-actions { grid-column:1 / -1; display:flex; justify-content:flex-end; gap:9px; padding-top:3px; }
+.presence-form-hint { grid-column:1 / -1; margin:0; color:#9a6a20; background:#fff9eb; border:1px solid #f6e6bf; border-radius:8px; padding:10px 12px; font-size:11px; }
+.presence-filters { display:flex; gap:10px; padding:0 20px 16px; border-bottom:1px solid #edf1f6; }
+.presence-search { display:flex; align-items:center; gap:8px; border:1px solid #dfe6ef; border-radius:8px; padding:0 10px; flex:1; min-width:190px; color:#8995a7; }
+.presence-search input { border:0; outline:0; width:100%; min-width:0; padding:10px 0; color:#27364d; font-family:inherit; font-size:11px; }
+.presence-filters select { width:auto; min-width:145px; max-width:235px; padding:9px 10px; font-size:11px; }
+.presence-table-scroll { width:100%; overflow-x:auto; }
+.presence-table { width:100%; border-collapse:collapse; min-width:760px; text-align:left; }
+.presence-table th { padding:12px 15px; background:#f8fafd; color:#7e8ba0; font-size:9px; letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
+.presence-table td { padding:13px 15px; border-top:1px solid #eff2f6; color:#46566e; font-size:11px; vertical-align:middle; }
+.presence-table tbody tr:hover { background:#fbfcfe; }
+.presence-person { display:flex; align-items:center; gap:9px; min-width:155px; }
+.presence-person strong { color:#26364e; font-size:11px; font-weight:700; }
+.presence-person-avatar { width:29px; height:29px; border-radius:9px; display:grid; place-items:center; background:#edf2ff; color:#315bc3; }
+.presence-session-label { display:inline-block; max-width:270px; line-height:1.5; }
+.presence-status { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:5px 9px; font-size:10px; font-weight:800; white-space:nowrap; }
+.presence-status.is-present { color:#148261; background:#eaf8f2; }
+.presence-status.is-absent { color:#c1485d; background:#fff0f2; }
+.presence-observation-cell { max-width:220px; color:#7e8ba0 !important; }
+.presence-actions-column { width:100px; }
+.presence-row-actions { display:flex; align-items:center; gap:7px; }
+.presence-empty { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; color:#98a4b5; font-size:11px; text-align:center; padding:25px; }
+.presence-empty strong { color:#52627a; font-size:13px; }
+.presence-empty span { color:#8c98a9; }
+.presence-footer { display:flex; justify-content:space-between; color:#98a3b3; font-size:10px; padding:2px 3px 10px; }
+.presence-spin { animation:presence-spin 1s linear infinite; }
+@keyframes presence-spin { to { transform:rotate(360deg); } }
+@media (max-width:1000px) { .presence-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) { .presences-header h1 { font-size:23px; } .presences-header-actions { width:100%; } .presences-header-actions .presence-button { flex:1; } .presence-metrics { grid-template-columns:1fr 1fr; gap:9px; } .presence-metric-card { padding:12px; gap:9px; } .presence-metric-card strong { font-size:19px; } .presence-metric-icon { width:36px; height:36px; } .presence-form { grid-template-columns:1fr; } .presence-observation-field,.presence-form-actions,.presence-form-hint { grid-column:1; } .presence-filters { flex-direction:column; } .presence-filters select { width:100%; max-width:none; } .presence-table-heading { padding:16px 14px 13px; } .presence-form-card { padding:15px; } }

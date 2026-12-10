@@ -1,0 +1,33 @@
+{
+  "import_id": "c5464e9f-8725-451b-9890-fe18608cc742",
+  "entity": "participants",
+  "file_name": "modele_participants.csv",
+  "created_at": "2026-12-05T02:50:05.215195",
+  "columns": [
+    "Nom",
+    "Prénom",
+    "Sexe",
+    "Date de naissance",
+    "Téléphone",
+    "Email",
+    "Niveau d'étude",
+    "Profession",
+    "Ville",
+    "Région"
+  ],
+  "rows": [
+    {
+      "Nom": "RAKOTO",
+      "Prénom": "Jean",
+      "Sexe": "M",
+      "Date de naissance": "15/05/2000",
+      "Téléphone": "0340000000",
+      "Email": "jean@example.com",
+      "Niveau d'étude": "Master",
+      "Profession": "Étudiant",
+      "Ville": "Fianarantsoa",
+      "Région": "Haute Matsiatra"
+    }
+  ],
+  "committed_at": null
+}

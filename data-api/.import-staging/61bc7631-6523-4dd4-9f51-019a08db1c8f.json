@@ -1,0 +1,135 @@
+{
+  "import_id": "61bc7631-6523-4dd4-9f51-019a08db1c8f",
+  "entity": "presences",
+  "file_name": "modele_presences1.csv",
+  "created_at": "2026-12-06T02:10:04.841084",
+  "columns": [
+    "id_participant",
+    "id_session",
+    "statut_presence",
+    "observation"
+  ],
+  "rows": [
+    {
+      "id_participant": "6",
+      "id_session": "2",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "7",
+      "id_session": "2",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "8",
+      "id_session": "2",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "9",
+      "id_session": "2",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "10",
+      "id_session": "2",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "11",
+      "id_session": "2",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "12",
+      "id_session": "2",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "13",
+      "id_session": "3",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "14",
+      "id_session": "3",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "15",
+      "id_session": "3",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "16",
+      "id_session": "3",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "17",
+      "id_session": "3",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "18",
+      "id_session": "3",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "19",
+      "id_session": "3",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "20",
+      "id_session": "5",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "21",
+      "id_session": "5",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "22",
+      "id_session": "5",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "23",
+      "id_session": "5",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "24",
+      "id_session": "5",
+      "statut_presence": "PRESENT",
+      "observation": "Donnee fictive pour test d'importation"
+    },
+    {
+      "id_participant": "25",
+      "id_session": "5",
+      "statut_presence": "ABSENT",
+      "observation": "Donnee fictive pour test d'importation"
+    }
+  ],
+  "committed_at": null
+}

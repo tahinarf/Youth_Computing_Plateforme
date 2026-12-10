@@ -5,6 +5,11 @@ from fastapi import FastAPI
 # Importe le routeur des statistiques.
 from statistics_routes import router as statistics_router
 
+# Importe le routeur responsable de l'importation Excel et CSV.
+from imports_routes import router as imports_router
+
+from public_routes import router as public_router
+
 # Crée l'application principale FastAPI.
 app = FastAPI(
 
@@ -24,6 +29,14 @@ app.include_router(
     prefix="/statistics",
     tags=["Statistiques"]
 )
+# Enregistre les routes d'importation dans l'application FastAPI.
+# Les trois endpoints seront accessibles sous le préfixe /imports.
+app.include_router(imports_router, prefix="/imports")
+
+
+app.include_router(public_router, prefix="/public")
+
+
 
 
 # Définit la route GET /.

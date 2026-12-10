@@ -1,188 +1,136 @@
-// Importe les décorateurs HTTP nécessaires depuis NestJS.
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 
-// Importe l'API Temporal pour gérer les dates et heures PostgreSQL.
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
+
 import { Temporal } from '@js-temporal/polyfill';
-
-// Importe notre service Prisma pour communiquer avec PostgreSQL.
 import { PrismaService } from '../prisma/prisma.service.js';
 
-// Définit le préfixe de toutes les routes de ce contrôleur.
 @Controller('activites')
-
-// Déclare le contrôleur responsable de la gestion des activités.
 export class ActivitesController {
-
-  // Constructeur du contrôleur.
   constructor(
-    // Injecte PrismaService pour accéder à PostgreSQL.
     private readonly prisma: PrismaService,
   ) {}
 
-  // Définit la route GET /activites.
+  // Convertit les dates et les heures, en camelCase ou snake_case.
+  private convertTemporalFields(data: Record<string, unknown>): void {
+    // Champs de date.
+    const dateFields = ['dateDebut', 'date_debut', 'dateFin', 'date_fin'];
+
+    for (const key of dateFields) {
+      if (
+        Object.prototype.hasOwnProperty.call(data, key) &&
+        data[key] !== null &&
+        data[key] !== undefined &&
+        data[key] !== ''
+      ) {
+        try {
+          data[key] = Temporal.PlainDate.from(String(data[key]));
+        } catch {
+          throw new BadRequestException(
+            `La date du champ ${key} est invalide. Format attendu : AAAA-MM-JJ.`,
+          );
+        }
+      }
+    }
+
+    // Champs d'heure.
+    const timeFields = ['heureDebut', 'heure_debut', 'heureFin', 'heure_fin'];
+
+    for (const key of timeFields) {
+      if (
+        Object.prototype.hasOwnProperty.call(data, key) &&
+        data[key] !== null &&
+        data[key] !== undefined &&
+        data[key] !== ''
+      ) {
+        try {
+          data[key] = Temporal.PlainTime.from(String(data[key]));
+        } catch {
+          throw new BadRequestException(
+            `L'heure du champ ${key} est invalide. Format attendu : HH:MM.`,
+          );
+        }
+      }
+    }
+  }
+
+  // GET /activites : liste de toutes les activités.
   @Get()
-
-  // Méthode permettant de récupérer toutes les activités.
   async findAll() {
-
-    // Récupère toutes les activités depuis la table activite.
     return this.prisma.client.orm.public.Activite.all();
   }
 
-  // Définit la route GET /activites/:id.
+  // GET /activites/:id : détail d'une activité.
   @Get(':id')
-
-  // Méthode permettant de récupérer une seule activité.
-  async findOne(
-    // Récupère l'identifiant de l'activité depuis l'URL.
-    @Param('id') id: string,
-  ) {
-
-    // Convertit l'identifiant reçu sous forme de texte en nombre entier.
+  async findOne(@Param('id') id: string) {
     const idActivite = Number(id);
 
-    // Recherche l'activité correspondant à l'identifiant demandé.
+    if (!Number.isInteger(idActivite) || idActivite <= 0) {
+      throw new BadRequestException('Identifiant d’activité invalide.');
+    }
+
     const activites = await this.prisma.client.orm.public.Activite
-      .where({
-        idActivite,
-      })
+      .where({ idActivite })
       .all();
 
-    // Retourne la première activité trouvée.
-    return activites[0];
+    return activites[0] ?? null;
   }
 
-  // Définit la route POST /activites.
+  // POST /activites : création d'une activité.
   @Post()
-
-  // Méthode permettant de créer une nouvelle activité.
   async create(
-    // Récupère les données envoyées dans le corps de la requête.
     @Body()
-    // Utilise automatiquement le type attendu par Prisma 8 pour la création.
     data: Parameters<
       typeof this.prisma.client.orm.public.Activite.create
     >[0],
   ) {
+    const mutableData = data as unknown as Record<string, unknown>;
 
-    // Vérifie si une date de début est présente dans les données reçues.
-    if ('date_debut' in data && data.date_debut) {
+    // Conversion avant transmission à Prisma.
+    this.convertTemporalFields(mutableData);
 
-      // Convertit la date reçue en objet Temporal.PlainDate.
-      data.date_debut = Temporal.PlainDate.from(
-        String(data.date_debut),
-      ) as typeof data.date_debut;
-    }
-
-    // Vérifie si une date de fin est présente dans les données reçues.
-    if ('date_fin' in data && data.date_fin) {
-
-      // Convertit la date reçue en objet Temporal.PlainDate.
-      data.date_fin = Temporal.PlainDate.from(
-        String(data.date_fin),
-      ) as typeof data.date_fin;
-    }
-
-    // Vérifie si une heure de début est présente dans les données reçues.
-    if ('heure_debut' in data && data.heure_debut) {
-
-      // Convertit l'heure reçue en objet Temporal.PlainTime.
-      data.heure_debut = Temporal.PlainTime.from(
-        String(data.heure_debut),
-      ) as typeof data.heure_debut;
-    }
-
-    // Vérifie si une heure de fin est présente dans les données reçues.
-    if ('heure_fin' in data && data.heure_fin) {
-
-      // Convertit l'heure reçue en objet Temporal.PlainTime.
-      data.heure_fin = Temporal.PlainTime.from(
-        String(data.heure_fin),
-      ) as typeof data.heure_fin;
-    }
-
-    // Demande à Prisma 8 de créer l'activité dans PostgreSQL.
-    return this.prisma.client.orm.public.Activite.create(
-      data,
-    );
+    return this.prisma.client.orm.public.Activite.create(data);
   }
 
-  // Définit la route PUT /activites/:id.
+  // PUT /activites/:id : modification d'une activité.
   @Put(':id')
-
-  // Méthode permettant de modifier une activité existante.
   async update(
-    // Récupère l'identifiant de l'activité depuis l'URL.
     @Param('id') id: string,
-
-    // Récupère les nouvelles données envoyées dans le corps de la requête.
     @Body() data: Record<string, unknown>,
   ) {
-
-    // Convertit l'identifiant reçu sous forme de texte en nombre entier.
     const idActivite = Number(id);
 
-    // Vérifie si une date de début est présente.
-    if (data['date_debut']) {
-
-      // Convertit la date en Temporal.PlainDate.
-      data['date_debut'] = Temporal.PlainDate.from(
-        String(data['date_debut']),
-      );
+    if (!Number.isInteger(idActivite) || idActivite <= 0) {
+      throw new BadRequestException('Identifiant d’activité invalide.');
     }
 
-    // Vérifie si une date de fin est présente.
-    if (data['date_fin']) {
+    // Conversion des dates et des heures avant la modification.
+    this.convertTemporalFields(data);
 
-      // Convertit la date en Temporal.PlainDate.
-      data['date_fin'] = Temporal.PlainDate.from(
-        String(data['date_fin']),
-      );
-    }
-
-    // Vérifie si une heure de début est présente.
-    if (data['heure_debut']) {
-
-      // Convertit l'heure en Temporal.PlainTime.
-      data['heure_debut'] = Temporal.PlainTime.from(
-        String(data['heure_debut']),
-      );
-    }
-
-    // Vérifie si une heure de fin est présente.
-    if (data['heure_fin']) {
-
-      // Convertit l'heure en Temporal.PlainTime.
-      data['heure_fin'] = Temporal.PlainTime.from(
-        String(data['heure_fin']),
-      );
-    }
-
-    // Recherche l'activité par son identifiant et applique les modifications.
     return this.prisma.client.orm.public.Activite
-      .where({
-        idActivite,
-      })
+      .where({ idActivite })
       .update(data);
   }
 
-  // Définit la route DELETE /activites/:id.
+  // DELETE /activites/:id : suppression d'une activité.
   @Delete(':id')
-
-  // Méthode permettant de supprimer une activité.
-  async remove(
-    // Récupère l'identifiant de l'activité depuis l'URL.
-    @Param('id') id: string,
-  ) {
-
-    // Convertit l'identifiant reçu sous forme de texte en nombre entier.
+  async remove(@Param('id') id: string) {
     const idActivite = Number(id);
 
-    // Recherche l'activité par son identifiant puis la supprime.
+    if (!Number.isInteger(idActivite) || idActivite <= 0) {
+      throw new BadRequestException('Identifiant d’activité invalide.');
+    }
+
     return this.prisma.client.orm.public.Activite
-      .where({
-        idActivite,
-      })
+      .where({ idActivite })
       .delete();
   }
 }
