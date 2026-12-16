@@ -33,7 +33,8 @@
     "dotenv": "^17.4.2",
     "prisma": "^8.0.0-rc.15",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

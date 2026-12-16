@@ -1,0 +1,135 @@
+{
+  "import_id": "231f564e-3379-4abe-bba2-f70a2251af9e",
+  "entity": "presences",
+  "file_name": "modele_presences.csv",
+  "created_at": "2026-12-06T01:36:21.372170",
+  "columns": [
+    "id_participant",
+    "id_session",
+    "statut_presence",
+    "observation"
+  ],
+  "rows": [
+    {
+      "id_participant": "1",
+      "id_session": "1",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "2",
+      "id_session": "2",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "3",
+      "id_session": "3",
+      "statut_presence": "ABSENT",
+      "observation": "Absence signalée"
+    },
+    {
+      "id_participant": "4",
+      "id_session": "4",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "5",
+      "id_session": "5",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "6",
+      "id_session": "6",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "7",
+      "id_session": "7",
+      "statut_presence": "ABSENT",
+      "observation": "Absence justifiée"
+    },
+    {
+      "id_participant": "8",
+      "id_session": "8",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "9",
+      "id_session": "9",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "10",
+      "id_session": "10",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "11",
+      "id_session": "11",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "12",
+      "id_session": "12",
+      "statut_presence": "ABSENT",
+      "observation": "Absence signalée"
+    },
+    {
+      "id_participant": "13",
+      "id_session": "13",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "14",
+      "id_session": "14",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "15",
+      "id_session": "15",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "16",
+      "id_session": "16",
+      "statut_presence": "ABSENT",
+      "observation": "Absence justifiée"
+    },
+    {
+      "id_participant": "17",
+      "id_session": "17",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "18",
+      "id_session": "18",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    },
+    {
+      "id_participant": "19",
+      "id_session": "19",
+      "statut_presence": "PRESENT",
+      "observation": "Participation complète"
+    },
+    {
+      "id_participant": "20",
+      "id_session": "20",
+      "statut_presence": "PRESENT",
+      "observation": "Présence confirmée"
+    }
+  ],
+  "committed_at": null
+}

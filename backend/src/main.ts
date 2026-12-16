@@ -25,6 +25,8 @@ import { NestFactory } from '@nestjs/core';
 // Importe AppModule ainsi que l'instrumentation Observe.
 import { AppModule, ObserveInstrument } from './app.module.js';
 
+import 'temporal-polyfill/full/global';
+
 // Fonction principale qui démarre l'application NestJS.
 async function bootstrap() {
 

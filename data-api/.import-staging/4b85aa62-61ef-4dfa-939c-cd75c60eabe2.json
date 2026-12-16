@@ -1,0 +1,135 @@
+{
+  "import_id": "4b85aa62-61ef-4dfa-939c-cd75c60eabe2",
+  "entity": "inscriptions",
+  "file_name": "modele_inscriptions.csv",
+  "created_at": "2026-12-05T03:07:46.114244",
+  "columns": [
+    "id_participant",
+    "id_activite",
+    "date_inscription",
+    "statut"
+  ],
+  "rows": [
+    {
+      "id_participant": "1",
+      "id_activite": "1",
+      "date_inscription": "2022-02-27 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "2",
+      "id_activite": "2",
+      "date_inscription": "2022-06-04 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "3",
+      "id_activite": "3",
+      "date_inscription": "2022-08-22 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "4",
+      "id_activite": "4",
+      "date_inscription": "2022-10-31 00:00:00",
+      "statut": "EN_ATTENTE"
+    },
+    {
+      "id_participant": "5",
+      "id_activite": "5",
+      "date_inscription": "2023-01-25 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "6",
+      "id_activite": "6",
+      "date_inscription": "2023-04-02 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "7",
+      "id_activite": "7",
+      "date_inscription": "2023-06-28 00:00:00",
+      "statut": "ANNULEE"
+    },
+    {
+      "id_participant": "8",
+      "id_activite": "8",
+      "date_inscription": "2023-09-20 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "9",
+      "id_activite": "9",
+      "date_inscription": "2024-01-06 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "10",
+      "id_activite": "10",
+      "date_inscription": "2024-02-28 00:00:00",
+      "statut": "EN_ATTENTE"
+    },
+    {
+      "id_participant": "11",
+      "id_activite": "11",
+      "date_inscription": "2024-05-20 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "12",
+      "id_activite": "12",
+      "date_inscription": "2024-08-31 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "13",
+      "id_activite": "13",
+      "date_inscription": "2025-01-21 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "14",
+      "id_activite": "14",
+      "date_inscription": "2025-04-12 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "15",
+      "id_activite": "15",
+      "date_inscription": "2025-07-02 00:00:00",
+      "statut": "ANNULEE"
+    },
+    {
+      "id_participant": "16",
+      "id_activite": "16",
+      "date_inscription": "2025-09-23 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "17",
+      "id_activite": "17",
+      "date_inscription": "2026-01-30 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "18",
+      "id_activite": "18",
+      "date_inscription": "2026-03-24 00:00:00",
+      "statut": "EN_ATTENTE"
+    },
+    {
+      "id_participant": "19",
+      "id_activite": "19",
+      "date_inscription": "2026-08-01 00:00:00",
+      "statut": "CONFIRMEE"
+    },
+    {
+      "id_participant": "20",
+      "id_activite": "20",
+      "date_inscription": "2026-10-23 00:00:00",
+      "statut": "CONFIRMEE"
+    }
+  ],
+  "committed_at": "2026-12-05T03:08:08.837319"
+}
