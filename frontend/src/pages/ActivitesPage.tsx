@@ -32,6 +32,7 @@ type Activity = {
 type ActivityForm = Omit<Activity, 'idActivite'>;
 
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+//
 // En attendant l'authentification, l'API utilise l'utilisateur administrateur de test (id = 1).
 // Il faudra remplacer cette valeur par l'id de l'utilisateur connecté lorsque l'authentification sera ajoutée.
 const DEFAULT_USER_ID = 1;

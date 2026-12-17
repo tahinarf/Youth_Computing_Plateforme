@@ -49,6 +49,7 @@ PARTICIPANT_FIELDS = [
 ]
 
 # Seuls nom et prénom sont obligatoires pour cette première version de l'import.
+#
 REQUIRED_FIELDS = {"nom", "prenom"}
 
 # Alias courants permettant de proposer automatiquement un mapping.

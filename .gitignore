@@ -1,0 +1,4 @@
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc
